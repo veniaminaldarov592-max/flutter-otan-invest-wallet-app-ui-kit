@@ -1,5 +1,5 @@
 
-name: Build Android APK
+name: Build Universal Android APK
 
 on:
   workflow_dispatch:
@@ -25,17 +25,21 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
+
+      - name: Flutter doctor
+        run: flutter doctor -v
 
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release
+      - name: Build universal APK
+        run: flutter build apk --release --target-platform android-arm,android-arm64,android-x64
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: otan-invest-apk
+          name: OTAN-INVEST-UNIVERSAL-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
           
