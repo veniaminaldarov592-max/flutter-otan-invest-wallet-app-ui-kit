@@ -1,3 +1,4 @@
+
 import 'package:animator/animator.dart';
 import 'package:adevindustries/constance/constance.dart';
 import 'package:adevindustries/constance/themes.dart';
@@ -9,19 +10,35 @@ class NewsDescription extends StatefulWidget {
   final String title;
   final String url;
 
-  const NewsDescription({key, required this.title, required this.url})
-      : super(key: key);
+  const NewsDescription({
+    super.key,
+    required this.title,
+    required this.url,
+  });
+
   @override
-  _NewsDescriptionState createState() => _NewsDescriptionState();
+  State<NewsDescription> createState() => _NewsDescriptionState();
 }
 
 class _NewsDescriptionState extends State<NewsDescription> {
   var appBarheight = 0.0;
 
+  late final WebViewController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..loadRequest(Uri.parse(widget.url));
+  }
+
   @override
   Widget build(BuildContext context) {
     AppBar appBar = AppBar();
     appBarheight = appBar.preferredSize.height;
+
     return Stack(
       children: <Widget>[
         Container(
@@ -61,7 +78,9 @@ class _NewsDescriptionState extends State<NewsDescription> {
                       },
                       child: Animator<Offset>(
                         tween: Tween<Offset>(
-                            begin: Offset(0, 0), end: Offset(0.2, 0)),
+                          begin: Offset(0, 0),
+                          end: Offset(0.2, 0),
+                        ),
                         duration: Duration(milliseconds: 500),
                         cycles: 0,
                         builder: (_, anim, __) => FractionalTranslation(
@@ -96,22 +115,13 @@ class _NewsDescriptionState extends State<NewsDescription> {
                 height: 10,
               ),
               Expanded(
-                child: Animator<double>(
-                  duration: Duration(milliseconds: 500),
-                  curve: Curves.decelerate,
-                  cycles: 1,
-                  builder: (_, anim, __) => Transform.scale(
-                    scale: anim.value,
-                    child: WebView(
-                      initialUrl: widget.url,
-                      javascriptMode: JavascriptMode.unrestricted,
-                    ),
-                  ),
+                child: WebViewWidget(
+                  controller: _controller,
                 ),
               ),
             ],
           ),
-        )
+        ),
       ],
     );
   }
