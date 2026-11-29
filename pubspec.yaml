@@ -62,4 +62,5 @@ flutter:
         - asset: fonts/Ubuntu-Medium.ttf
         - asset: fonts/Ubuntu-MediumItalic.ttf
         - asset: fonts/Ubuntu-Regular.ttf
-        
+        dependency_overrides:
+  path_provider_android: ^2.3.1
